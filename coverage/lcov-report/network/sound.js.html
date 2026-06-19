@@ -25,28 +25,28 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/18</span>
+                <span class='fraction'>0/24</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>0/4</span>
+                <span class='fraction'>0/10</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>0/3</span>
+                <span class='fraction'>0/5</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>0/18</span>
+                <span class='fraction'>0/23</span>
             </div>
         
             
@@ -95,22 +95,29 @@
 <a name='L30'></a><a href='#L30'>30</a>
 <a name='L31'></a><a href='#L31'>31</a>
 <a name='L32'></a><a href='#L32'>32</a>
-<a name='L33'></a><a href='#L33'>33</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -120,7 +127,28 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -132,12 +160,28 @@ let lastClickTime = <span class="cstat-no" title="statement not covered" >0;</sp
 const CLICK_COOLDOWN = <span class="cstat-no" title="statement not covered" >120;</span>
 let utClickSound;
 let lastUTClickTime = <span class="cstat-no" title="statement not covered" >0;</span>
+const CLICK_SOUND_SRC = <span class="cstat-no" title="statement not covered" >"/assets/audio/button-11.wav";</span>
+&nbsp;
+function <span class="fstat-no" title="function not covered" >playSound(</span>sound) {
+<span class="cstat-no" title="statement not covered" >    if (!sound) <span class="cstat-no" title="statement not covered" >return;</span></span>
+<span class="cstat-no" title="statement not covered" >    try {</span>
+<span class="cstat-no" title="statement not covered" >        sound.currentTime = 0;</span>
+        const playPromise = <span class="cstat-no" title="statement not covered" >sound.play();</span>
+<span class="cstat-no" title="statement not covered" >        if (playPromise &amp;&amp; typeof playPromise.catch === "function") {</span>
+<span class="cstat-no" title="statement not covered" >            playPromise.catch(<span class="fstat-no" title="function not covered" >()</span> =&gt; {</span>
+                // Browsers may block or reject audio playback until user interaction.
+            });
+        }
+    } catch (error) {
+        // Keep optional UI audio from interrupting constellation loading.
+    }
+}
 &nbsp;
 export function <span class="fstat-no" title="function not covered" >setupClickSound(</span>) {
-<span class="cstat-no" title="statement not covered" >    clickSound = new Audio("button-11.wav");</span>
+<span class="cstat-no" title="statement not covered" >    clickSound = new Audio(CLICK_SOUND_SRC);</span>
 <span class="cstat-no" title="statement not covered" >    clickSound.volume = 0.25;</span>
 &nbsp;
-<span class="cstat-no" title="statement not covered" >    utClickSound = new Audio("button-11.wav");</span>
+<span class="cstat-no" title="statement not covered" >    utClickSound = new Audio(CLICK_SOUND_SRC);</span>
 <span class="cstat-no" title="statement not covered" >    utClickSound.volume = 0.35;</span>
 <span class="cstat-no" title="statement not covered" >    utClickSound.playbackRate = 0.85;</span>
 }
@@ -146,8 +190,7 @@ export function <span class="fstat-no" title="function not covered" >playClickSo
     const now = <span class="cstat-no" title="statement not covered" >Date.now();</span>
 <span class="cstat-no" title="statement not covered" >    if (now - lastClickTime &gt; CLICK_COOLDOWN) {</span>
 <span class="cstat-no" title="statement not covered" >        lastClickTime = now;</span>
-<span class="cstat-no" title="statement not covered" >        clickSound.currentTime = 0;</span>
-<span class="cstat-no" title="statement not covered" >        clickSound.play();</span>
+<span class="cstat-no" title="statement not covered" >        playSound(clickSound);</span>
     }
 }
 &nbsp;
@@ -155,8 +198,7 @@ export function <span class="fstat-no" title="function not covered" >playUTClick
     const now = <span class="cstat-no" title="statement not covered" >Date.now();</span>
 <span class="cstat-no" title="statement not covered" >    if (now - lastUTClickTime &gt; CLICK_COOLDOWN) {</span>
 <span class="cstat-no" title="statement not covered" >        lastUTClickTime = now;</span>
-<span class="cstat-no" title="statement not covered" >        utClickSound.currentTime = 0;</span>
-<span class="cstat-no" title="statement not covered" >        utClickSound.play();</span>
+<span class="cstat-no" title="statement not covered" >        playSound(utClickSound);</span>
     }
 }
 &nbsp;</pre></td></tr></table></pre>
@@ -166,7 +208,7 @@ export function <span class="fstat-no" title="function not covered" >playUTClick
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-06-19T20:48:58.555Z
+                at 2026-06-19T21:34:52.743Z
             </div>
         <script src="../prettify.js"></script>
         <script>

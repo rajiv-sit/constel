@@ -217,9 +217,18 @@ describe('Computation Time Performance', () => {
                 return (end - start) / count;
             };
 
+            const medianBatchTime = (count) => {
+                const samples = [];
+                for (let i = 0; i < 5; i++) {
+                    samples.push(runBatch(count));
+                }
+                samples.sort((a, b) => a - b);
+                return samples[Math.floor(samples.length / 2)];
+            };
+
             // Warm up JIT and avoid comparing against a one-operation timing sample.
             runBatch(20);
-            const times = [50, 100, 200].map(runBatch);
+            const times = [50, 100, 200].map(medianBatchTime);
 
             // Time per satellite should be roughly constant
             const ratio = times[times.length - 1] / times[0];

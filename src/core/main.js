@@ -34,6 +34,15 @@ const LIVE_TRACK_ENDPOINTS = {
     airborne: null  // e.g., "https://your-api.example.com/flighttrack"
 };
 
+const ESTIMATOR_PREFERENCE_STORAGE_KEY = 'constel-estimator-preference';
+const ESTIMATOR_LABELS = {
+    'sgp4': 'SGP4',
+    'skyfield': 'Skyfield',
+    'orekit': 'Orekit',
+    'kalman-ekf': 'Kalman EKF',
+    'kalman-ukf': 'Kalman UKF'
+};
+
 function setStatus(message) {
     const statusEl = document.getElementById("status");
     if (statusEl) {
@@ -101,6 +110,42 @@ function updateH3DebugPanel() {
     ].join("\n");
 }
 
+function getSelectedEstimatorPreference() {
+    const selector = document.getElementById('estimatorPreference');
+    const selected = selector?.value || 'sgp4';
+    return ESTIMATOR_LABELS[selected] ? selected : 'sgp4';
+}
+
+function updateEstimatorStatus() {
+    const selected = getSelectedEstimatorPreference();
+    const statusEl = document.getElementById('estimatorStatus');
+    if (statusEl) {
+        statusEl.innerText = `Estimator: ${ESTIMATOR_LABELS[selected]}`;
+    }
+}
+
+function setupEstimatorPreferenceControls(constellation) {
+    const selector = document.getElementById('estimatorPreference');
+    if (!selector) return;
+
+    const savedPreference = localStorage.getItem(ESTIMATOR_PREFERENCE_STORAGE_KEY);
+    if (savedPreference && ESTIMATOR_LABELS[savedPreference]) {
+        selector.value = savedPreference;
+    }
+
+    constellation.setEstimatorPreference(getSelectedEstimatorPreference());
+    updateEstimatorStatus();
+
+    selector.addEventListener('change', () => {
+        const selected = getSelectedEstimatorPreference();
+        localStorage.setItem(ESTIMATOR_PREFERENCE_STORAGE_KEY, selected);
+        constellation.setEstimatorPreference(selected);
+        updateEstimatorStatus();
+        setStatus(`Estimator preference set to ${ESTIMATOR_LABELS[selected]}`);
+        updateH3DebugPanel();
+    });
+}
+
 window.addEventListener("error", event => {
     const message = event?.error?.stack || event?.message || "Unknown runtime error";
     console.error("Unhandled runtime error:", event?.error || event);
@@ -126,6 +171,7 @@ let activeLoadRequestId = 0;
 // UI
 setupToolbar();
 setupUTToggle(constellation);
+setupEstimatorPreferenceControls(constellation);
 
 // Load selected constellation
 async function loadSelectedConstellation() {
@@ -140,9 +186,10 @@ async function loadSelectedConstellation() {
     clearLandingStations(viewer);
 
     constellation.clearAll();
+    constellation.setEstimatorPreference(getSelectedEstimatorPreference());
 
     document.getElementById("satInfo").innerText = "Click a satellite for info";
-    setStatus(`Loading ${selected}...`);
+    setStatus(`Loading ${selected} with ${ESTIMATOR_LABELS[getSelectedEstimatorPreference()]}...`);
 
     try {
         await Promise.resolve();

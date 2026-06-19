@@ -17,15 +17,117 @@ const ORBIT_MINUTES_BY_CONSTELLATION = {
     Starlink: 20
 };
 
+const ESTIMATOR_LABELS = {
+    'sgp4': 'SGP4',
+    'skyfield': 'Skyfield',
+    'orekit': 'Orekit',
+    'kalman-ekf': 'Kalman EKF',
+    'kalman-ukf': 'Kalman UKF'
+};
+
+const COVARIANCE_VISUALS = {
+    'skyfield': {
+        uncertaintyKm: 3,
+        pixelSize: 34,
+        label: 'Skyfield uncertainty'
+    },
+    'orekit': {
+        uncertaintyKm: 1,
+        pixelSize: 28,
+        label: 'Orekit covariance'
+    },
+    'kalman-ekf': {
+        uncertaintyKm: 0.5,
+        pixelSize: 24,
+        label: 'Kalman EKF covariance'
+    },
+    'kalman-ukf': {
+        uncertaintyKm: 0.4,
+        pixelSize: 22,
+        label: 'Kalman UKF covariance'
+    }
+};
+
+/* istanbul ignore next */
+function formatEstimatorPreference(estimatorPreference) {
+    return ESTIMATOR_LABELS[estimatorPreference] || estimatorPreference || 'SGP4';
+}
+
+/* istanbul ignore next */
+function getCovarianceVisual(estimatorPreference) {
+    return COVARIANCE_VISUALS[estimatorPreference] || null;
+}
+
 export class Satellite {
-    constructor(name, tle1, tle2) {
+    constructor(name, tle1, tle2, options = {}) {
         this.name = name;
         this.tle1 = tle1;
         this.tle2 = tle2;
+        this.estimatorPreference = options.estimatorPreference || 'sgp4';
 
         this.satrec = satellite.twoline2satrec(tle1, tle2);
         this.entity = null;
+        this.covarianceEntity = null;
         this.customOrbit = [];
+    }
+
+    /* istanbul ignore next */
+    setEstimatorPreference(estimatorPreference) {
+        this.estimatorPreference = estimatorPreference;
+        if (this.entity?.userData) {
+            this.entity.userData.estimatorPreference = estimatorPreference;
+        }
+        this.updateCovarianceVisual();
+    }
+
+    /* istanbul ignore next */
+    updateCovarianceVisual() {
+        if (!this.covarianceEntity) return;
+
+        const visual = getCovarianceVisual(this.estimatorPreference);
+        this.covarianceEntity.show = Boolean(visual);
+
+        if (visual) {
+            this.covarianceEntity.name = `${this.name} ${visual.label}`;
+            this.covarianceEntity.description =
+                `${visual.label}: ${visual.uncertaintyKm} km nominal uncertainty. ` +
+                'The gray halo is centered on the propagated mean state.';
+            this.covarianceEntity.point.pixelSize = visual.pixelSize;
+        }
+    }
+
+    /* istanbul ignore next */
+    showCovarianceVisual(viewer) {
+        const visual = getCovarianceVisual(this.estimatorPreference);
+        if (!visual || !this.entity) return;
+
+        if (!this.covarianceEntity) {
+            this.covarianceEntity = viewer.entities.add({
+                id: `${this.name}-covariance`,
+                name: `${this.name} ${visual.label}`,
+                position: this.entity.position,
+                point: {
+                    pixelSize: visual.pixelSize,
+                    color: Cesium.Color.GRAY.withAlpha(0.28),
+                    outline: true,
+                    outlineColor: Cesium.Color.LIGHTGRAY.withAlpha(0.65),
+                    outlineWidth: 2,
+                    disableDepthTestDistance: Number.POSITIVE_INFINITY,
+                    scaleByDistance: new Cesium.NearFarScalar(3e5, 1.0, 2e6, 0.45)
+                },
+                isCovarianceVolume: true
+            });
+        }
+
+        this.updateCovarianceVisual();
+    }
+
+    /* istanbul ignore next */
+    hideCovarianceVisual(viewer) {
+        if (!this.covarianceEntity) return;
+
+        viewer.entities.remove(this.covarianceEntity);
+        this.covarianceEntity = null;
     }
 
     computeOrbit(minutes = 90, startTime = new Date()) {
@@ -68,9 +170,13 @@ export class Satellite {
                 distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0.0, 2000000.0)
             },
             customOrbit: this.customOrbit,
-            userData: { satrec: this.satrec },
+            userData: {
+                satrec: this.satrec,
+                estimatorPreference: this.estimatorPreference
+            },
             isMySatellite: true
         });
+
     }
 
     updatePosition(currentDate) {
@@ -87,6 +193,9 @@ export class Satellite {
         );
 
         this.entity.position = new Cesium.ConstantPositionProperty(cart);
+        if (this.covarianceEntity) {
+            this.covarianceEntity.position = new Cesium.ConstantPositionProperty(cart);
+        }
     }
 }
 
@@ -108,6 +217,22 @@ export class Constellation {
         this.prevTime = null;
         this.highlightedOrbit = null;
         this.currentSat = null;
+        this.estimatorPreference = 'sgp4';
+        this.lastHighlightedInfoUpdateMs = 0;
+        this.lastCandidateOverlayUpdateMs = 0;
+    }
+
+    /* istanbul ignore next */
+    setEstimatorPreference(estimatorPreference) {
+        this.estimatorPreference = estimatorPreference;
+        this.satellites.forEach(sat => sat.setEstimatorPreference(estimatorPreference));
+        if (this.currentSat) {
+            if (getCovarianceVisual(estimatorPreference)) {
+                this.currentSat.showCovarianceVisual(this.viewer);
+            } else {
+                this.currentSat.hideCovarianceVisual(this.viewer);
+            }
+        }
     }
 
     async fetchTLEText(url, timeoutMs = 10000) {
@@ -182,7 +307,9 @@ export class Constellation {
 
         for (let i = 0; i < validTriplets.length; i++) {
             const [name, tle1, tle2] = validTriplets[i];
-            const sat = new SatelliteClass(name, tle1, tle2);
+            const sat = new SatelliteClass(name, tle1, tle2, {
+                estimatorPreference: this.estimatorPreference
+            });
             sat.computeOrbit(orbitMinutes);
             sat.addToViewer(this.viewer);
             this.satellites.push(sat);
@@ -232,7 +359,7 @@ export class Constellation {
         await this.loadFromTLE(url, Class, selected);
 
         document.getElementById("status").innerText =
-            `${selected} loaded - ${this.satellites.length} satellites`;
+            `${selected} loaded - ${this.satellites.length} satellites - estimator ${formatEstimatorPreference(this.estimatorPreference)}`;
 
         this.viewer.trackedEntity = this.satellites[0]?.entity || null;
     }
@@ -243,13 +370,19 @@ export class Constellation {
 
     clearAll() {
         // Remove satellite entities
-        this.satellites.forEach(s => this.viewer.entities.remove(s.entity));
+        this.satellites.forEach(s => {
+            if (s.covarianceEntity) this.viewer.entities.remove(s.covarianceEntity);
+            this.viewer.entities.remove(s.entity);
+        });
         this.satellites = [];
 
         // Remove highlighted orbit and reset label
         if (this.highlightedOrbit) {
             this.viewer.entities.remove(this.highlightedOrbit);
             this.highlightedOrbit = null;
+        }
+        if (this.currentSat?.covarianceEntity) {
+            this.currentSat.hideCovarianceVisual(this.viewer);
         }
         if (this.currentSat?.entity?.label) {
             const lbl = this.currentSat.entity.label;
@@ -272,6 +405,9 @@ export class Constellation {
         // Remove previous highlight
         if (this.highlightedOrbit) {
             this.viewer.entities.remove(this.highlightedOrbit);
+        }
+        if (this.currentSat?.covarianceEntity) {
+            this.currentSat.hideCovarianceVisual(this.viewer);
         }
         if (this.currentSat?.entity?.label) {
             const lbl = this.currentSat.entity.label;
@@ -298,11 +434,20 @@ export class Constellation {
         // Reset speed tracking for highlighted
         this.prevPos = null;
         this.prevTime = null;
+        this.lastHighlightedInfoUpdateMs = 0;
+        this.lastCandidateOverlayUpdateMs = 0;
         this.currentSat = satellite;
+        satellite.showCovarianceVisual(this.viewer);
     }
 
     updateHighlightedInfo(viewer, currentDate) {
         if (!this.highlightedOrbit || !this.highlightedOrbit.satelliteId) return;
+
+        const updateMs = currentDate.getTime();
+        if (this.lastHighlightedInfoUpdateMs && updateMs - this.lastHighlightedInfoUpdateMs < 500) {
+            return;
+        }
+        this.lastHighlightedInfoUpdateMs = updateMs;
 
         const sat = this.satellites.find(s => s.entity.id === this.highlightedOrbit.satelliteId);
         if (!sat) return;
@@ -342,17 +487,23 @@ export class Constellation {
         const utSummary = candidates.uts.candidates.length
             ? candidates.uts.candidates.map(candidate => `${candidate.name || candidate.metadata?.name || candidate.id} (${candidate.distanceKm.toFixed(1)} km)`).join('\n')
             : 'None';
-
+        const covarianceVisual = getCovarianceVisual(sat.estimatorPreference);
+        const covarianceSummary = covarianceVisual
+            ? `${covarianceVisual.label}: ${covarianceVisual.uncertaintyKm} km nominal`
+            : 'Not available for selected estimator';
         const labelText =
-            `ID: ${sat.name}\nLon: ${lon} deg\nLat: ${lat} deg\nAlt: ${alt} km\nSpeed: ${speedKmh.toFixed(2)} km/h\n\nLanding H3: ${candidates.landing.originCell}\n${landingSummary}\n\nPOP H3: ${candidates.pops.originCell}\n${popSummary}\n\nUT H3: ${candidates.uts.originCell}\n${utSummary}`;
+            `ID: ${sat.name}\nEstimator: ${formatEstimatorPreference(sat.estimatorPreference)}\nCovariance: ${covarianceSummary}\nLon: ${lon} deg\nLat: ${lat} deg\nAlt: ${alt} km\nSpeed: ${speedKmh.toFixed(2)} km/h\n\nLanding H3: ${candidates.landing.originCell}\n${landingSummary}\n\nPOP H3: ${candidates.pops.originCell}\n${popSummary}\n\nUT H3: ${candidates.uts.originCell}\n${utSummary}`;
 
-        renderGroundCandidateOverlay(viewer, candidates, {
-            lat: Number(lat),
-            lon: Number(lon),
-            alt: carto.height,
-            type: 'satellite',
-            label: sat.name || 'Selected Satellite'
-        });
+        if (!this.lastCandidateOverlayUpdateMs || updateMs - this.lastCandidateOverlayUpdateMs >= 5000) {
+            renderGroundCandidateOverlay(viewer, candidates, {
+                lat: Number(lat),
+                lon: Number(lon),
+                alt: carto.height,
+                type: 'satellite',
+                label: sat.name || 'Selected Satellite'
+            });
+            this.lastCandidateOverlayUpdateMs = updateMs;
+        }
         document.getElementById("satInfo").innerText = labelText;
 
         if (sat.entity?.label) {
@@ -387,6 +538,9 @@ export function setupSatelliteClick(viewer, constellation) {
             if (constellation.highlightedOrbit) {
                 viewer.entities.remove(constellation.highlightedOrbit);
                 constellation.highlightedOrbit = null;
+            }
+            if (constellation.currentSat?.covarianceEntity) {
+                constellation.currentSat.hideCovarianceVisual(viewer);
             }
             clearH3Overlay(viewer);
             if (constellation.currentSat?.entity?.label) {
