@@ -117,7 +117,7 @@ describe('ComparisonPanel', () => {
     });
     
     describe('Display Methods', () => {
-        test.skip('should display results', () => {
+        test('should display results', () => {
             panel.displayResults(mockComparisonData);
             
             expect(panel.comparisonData).toBe(mockComparisonData);
@@ -132,7 +132,7 @@ describe('ComparisonPanel', () => {
             expect(section.textContent).toContain('Skyfield');
         });
         
-        test.skip('should display differences', () => {
+        test('should display differences', () => {
             panel.displayDifferences(mockComparisonData);
             
             const section = container.querySelector('#differencesSection');
@@ -214,7 +214,7 @@ describe('ComparisonPanel', () => {
             expect(panel.isVisible).toBe(false);
         });
         
-        test.skip('should export results on export button click', () => {
+        test('should export results on export button click', () => {
             panel.comparisonData = mockComparisonData;
             const exportBtn = container.querySelector('#exportResults');
             

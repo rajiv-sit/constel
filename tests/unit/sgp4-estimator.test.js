@@ -30,7 +30,7 @@ describe('SGP4Estimator', () => {
             
             expect(metadata.algorithm).toBe('SGP4');
             expect(metadata.accuracy_km).toBe(5);
-            expect(metadata.velocity_available).toBe(false);
+            expect(metadata.velocity_available).toBe(true);
             expect(metadata.uncertainty_available).toBe(false);
             expect(metadata.backend_required).toBe(false);
         });
@@ -104,13 +104,16 @@ describe('SGP4Estimator', () => {
             expect(result.position.altitude).toBeGreaterThan(0);
         });
         
-        test('should have null velocity (SGP4 limitation)', async () => {
+        test('should include propagated velocity', async () => {
             const estimator = new SGP4Estimator(TLE1, TLE2);
             const dateTime = new Date('2021-01-01T00:00:00Z');
             
             const result = await estimator.estimatePosition(dateTime);
             
-            expect(result.velocity).toBeNull();
+            expect(result.velocity).not.toBeNull();
+            expect(result.velocity.vx).toBeDefined();
+            expect(result.velocity.vy).toBeDefined();
+            expect(result.velocity.vz).toBeDefined();
         });
         
         test('should have null uncertainty (SGP4 limitation)', async () => {
@@ -182,7 +185,7 @@ describe('SGP4Estimator', () => {
     });
     
     describe('Multiple Estimations', () => {
-        test.skip('should produce different positions for different times', async () => {
+        test('should produce different positions for different times', async () => {
             const estimator = new SGP4Estimator(TLE1, TLE2);
             
             const time1 = new Date('2021-01-01T00:00:00Z');
@@ -211,7 +214,7 @@ describe('SGP4Estimator', () => {
     });
     
     describe('Edge Cases', () => {
-        test.skip('should handle very old dates', async () => {
+        test('should handle very old dates', async () => {
             const estimator = new SGP4Estimator(TLE1, TLE2);
             const oldDate = new Date('2000-01-01T00:00:00Z');
             
@@ -220,7 +223,7 @@ describe('SGP4Estimator', () => {
             expect(result.isValid()).toBe(true);
         });
         
-        test.skip('should handle future dates', async () => {
+        test('should handle future dates', async () => {
             const estimator = new SGP4Estimator(TLE1, TLE2);
             const futureDate = new Date('2030-01-01T00:00:00Z');
             

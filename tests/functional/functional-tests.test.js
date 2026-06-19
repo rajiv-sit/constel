@@ -44,7 +44,7 @@ describe('Functional Tests - Core Business Logic', () => {
             expect(result1.position.altitude).toBe(result2.position.altitude);
         });
         
-        test.skip('should show satellite movement over time', async () => {
+        test('should show satellite movement over time', async () => {
             const estimator = new SGP4Estimator(tle1, tle2);
             const date1 = new Date('2021-01-01T00:00:00Z');
             const date2 = new Date('2021-01-01T01:00:00Z');
@@ -67,7 +67,7 @@ describe('Functional Tests - Core Business Logic', () => {
         const tle1 = '1 25544U 98067A   21001.00000000  .00002182  00000-0  41420-4 0  9990';
         const tle2 = '2 25544  51.6461 339.8014 0002571  34.5857 120.4689 15.48919393 12345';
         
-        test.skip('should calculate velocity vectors', async () => {
+        test('should calculate velocity vectors', async () => {
             const estimator = new SGP4Estimator(tle1, tle2);
             const result = await estimator.estimatePosition(new Date('2021-01-01T00:00:00Z'));
             
@@ -77,7 +77,7 @@ describe('Functional Tests - Core Business Logic', () => {
             expect(result.velocity.vz).toBeDefined();
         });
         
-        test.skip('should calculate reasonable velocity magnitude', async () => {
+        test('should calculate reasonable velocity magnitude', async () => {
             const estimator = new SGP4Estimator(tle1, tle2);
             const result = await estimator.estimatePosition(new Date('2021-01-01T00:00:00Z'));
             
@@ -108,8 +108,9 @@ describe('Functional Tests - Core Business Logic', () => {
             expect(EstimatorClass).toBe(SGP4Estimator);
         });
         
-        test.skip('should switch active estimator', () => {
+        test('should switch active estimator', () => {
             const manager = new EstimatorManager();
+            manager.registerEstimator('sgp4', SGP4Estimator);
             
             manager.setActiveEstimator('sgp4');
             expect(manager.getActiveEstimator()).toBe('sgp4');
@@ -118,8 +119,9 @@ describe('Functional Tests - Core Business Logic', () => {
             expect(manager.getActiveEstimator()).toBe('sgp4');
         });
         
-        test.skip('should create estimator instances', () => {
+        test('should create estimator instances', () => {
             const manager = new EstimatorManager();
+            manager.registerEstimator('sgp4', SGP4Estimator);
             
             const estimator = manager.createEstimator('sgp4', tle1, tle2);
             expect(estimator).toBeInstanceOf(SGP4Estimator);
@@ -127,6 +129,7 @@ describe('Functional Tests - Core Business Logic', () => {
         
         test('should compare multiple estimators', async () => {
             const manager = new EstimatorManager();
+            manager.registerEstimator('sgp4', SGP4Estimator);
             
             const results = await manager.compareEstimators(
                 ['sgp4'],

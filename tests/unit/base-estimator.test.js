@@ -132,8 +132,8 @@ describe('EstimationResult', () => {
     });
     
     describe('isValid', () => {
-        test.skip('should return true for valid position', () => {
-            const position = [51.6461, 339.8014, 408.5];
+        test('should return true for valid position', () => {
+            const position = [51.6461, -20.1986, 408.5];
             const result = new EstimationResult(position);
             
             expect(result.isValid()).toBe(true);

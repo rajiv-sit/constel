@@ -6,6 +6,10 @@
 import { ComparisonPanel } from '../../src/ui/comparison-panel.js';
 import { EstimatorSelector } from '../../src/ui/estimator-selector.js';
 import { ComparisonMetrics } from '../../src/core/comparison-metrics.js';
+import { estimatorManager } from '../../src/core/estimator-manager.js';
+import { SGP4Estimator } from '../../src/satellite/estimators/sgp4/sgp4-estimator.js';
+import { SkyfieldEstimator } from '../../src/satellite/estimators/skyfield/skyfield-estimator.js';
+import { OrekitEstimator } from '../../src/satellite/estimators/orekit/orekit-estimator.js';
 
 describe('UI Integration Tests - 95%+ Coverage', () => {
     let container;
@@ -14,6 +18,10 @@ describe('UI Integration Tests - 95%+ Coverage', () => {
         container = document.createElement('div');
         container.id = 'testContainer';
         document.body.appendChild(container);
+        estimatorManager.registerEstimator('sgp4', SGP4Estimator);
+        estimatorManager.registerEstimator('skyfield', SkyfieldEstimator);
+        estimatorManager.registerEstimator('orekit', OrekitEstimator);
+        estimatorManager.setActiveEstimator('sgp4');
     });
     
     afterEach(() => {
@@ -54,7 +62,7 @@ describe('UI Integration Tests - 95%+ Coverage', () => {
             panel.destroy();
         });
         
-        test.skip('should handle large comparison datasets', () => {
+        test('should handle large comparison datasets', () => {
             const panel = new ComparisonPanel('testContainer');
             
             const largeData = {
@@ -196,7 +204,7 @@ describe('UI Integration Tests - 95%+ Coverage', () => {
             selector.destroy();
         });
         
-        test.skip('should handle preference persistence across instances', () => {
+        test('should handle preference persistence across instances', () => {
             const selector1 = new EstimatorSelector('testContainer');
             selector1.switchEstimator('skyfield');
             selector1.destroy();
@@ -220,7 +228,7 @@ describe('UI Integration Tests - 95%+ Coverage', () => {
             selector.destroy();
         });
         
-        test.skip('should handle onChange callbacks with multiple listeners', () => {
+        test('should handle onChange callbacks with multiple listeners', () => {
             const selector = new EstimatorSelector('testContainer');
             
             const callback1 = jest.fn();
@@ -271,7 +279,7 @@ describe('UI Integration Tests - 95%+ Coverage', () => {
             panel.destroy();
         });
         
-        test.skip('should handle UI state consistency', () => {
+        test('should handle UI state consistency', () => {
             const selector = new EstimatorSelector('testContainer');
             const panel = new ComparisonPanel('testContainer');
             

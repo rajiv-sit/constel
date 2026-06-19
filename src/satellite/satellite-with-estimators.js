@@ -27,6 +27,9 @@ export class SatelliteWithEstimators {
         // Initialize estimator
         this.activeEstimatorName = options.estimator || estimatorManager.getActiveEstimator();
         this.estimator = this.createEstimator(this.activeEstimatorName);
+        if (!estimatorManager.hasEstimator(this.activeEstimatorName)) {
+            this.activeEstimatorName = 'sgp4';
+        }
         
         // Store last estimation result
         this.lastEstimationResult = null;
@@ -64,8 +67,8 @@ export class SatelliteWithEstimators {
     switchEstimator(estimatorName) {
         try {
             this.estimator = this.createEstimator(estimatorName);
-            this.activeEstimatorName = estimatorName;
-            console.log(`Switched to ${estimatorName} estimator`);
+            this.activeEstimatorName = estimatorManager.hasEstimator(estimatorName) ? estimatorName : 'sgp4';
+            console.log(`Switched to ${this.activeEstimatorName} estimator`);
         } catch (error) {
             console.error(`Failed to switch to ${estimatorName}:`, error);
             throw error;

@@ -115,7 +115,8 @@ describe('OrekitEstimator', () => {
             expect(result.uncertainty.position_km).toBe(1.0);
         });
         
-        test.skip('should throw error if backend unavailable', async () => {
+        test('should throw error if backend unavailable', async () => {
+            mockFetchError(new Error('Backend unavailable'));
             const estimator = new OrekitEstimator(TLE1, TLE2);
             estimator.isAvailable = false;
             const dateTime = new Date('2021-01-01T00:00:00Z');
@@ -156,7 +157,8 @@ describe('OrekitEstimator', () => {
             expect(result.windows).toBeDefined();
         });
         
-        test.skip('should throw error if backend unavailable', async () => {
+        test('should throw error if backend unavailable', async () => {
+            mockFetchError(new Error('Backend unavailable'));
             const estimator = new OrekitEstimator(TLE1, TLE2);
             estimator.isAvailable = false;
             

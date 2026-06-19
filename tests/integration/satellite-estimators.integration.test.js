@@ -59,11 +59,12 @@ describe('SatelliteWithEstimators Integration Tests', () => {
             expect(sat.estimator).toBeInstanceOf(SkyfieldEstimator);
         });
         
-        test.skip('should throw error for invalid estimator', () => {
+        test('should fallback to SGP4 for invalid estimator', () => {
             const sat = new SatelliteWithEstimators('ISS', TLE1, TLE2);
             
-            expect(() => sat.switchEstimator('invalid'))
-                .toThrow();
+            expect(() => sat.switchEstimator('invalid')).not.toThrow();
+            expect(sat.estimator).toBeInstanceOf(SGP4Estimator);
+            expect(sat.activeEstimatorName).toBe('sgp4');
         });
         
         test('should fallback to SGP4 if switch fails', () => {

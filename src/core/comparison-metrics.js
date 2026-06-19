@@ -199,8 +199,14 @@ export class ComparisonMetrics {
             
             stats.average_position_difference_km = 
                 distances.reduce((a, b) => a + b, 0) / distances.length;
-            stats.max_position_difference_km = Math.max(...distances);
-            stats.min_position_difference_km = Math.min(...distances);
+            for (const distance of distances) {
+                if (distance > stats.max_position_difference_km) {
+                    stats.max_position_difference_km = distance;
+                }
+                if (distance < stats.min_position_difference_km) {
+                    stats.min_position_difference_km = distance;
+                }
+            }
         }
         
         if (comparison.estimators.length > 0) {
@@ -224,17 +230,23 @@ export class ComparisonMetrics {
      * @returns {Object} Summary
      */
     static generateSummary(comparison) {
+        const computationTimes = comparison.estimators
+            .map(e => e.computation_time_ms)
+            .filter(time => typeof time === 'number' && Number.isFinite(time));
+
         const summary = {
             estimators_compared: comparison.estimators.map(e => e.name),
             total_comparisons: comparison.pairwise_differences.length,
             accuracy_range_km: {
-                min: comparison.statistics.min_position_difference_km,
+                min: Number.isFinite(comparison.statistics.min_position_difference_km)
+                    ? comparison.statistics.min_position_difference_km
+                    : 0,
                 max: comparison.statistics.max_position_difference_km,
                 average: comparison.statistics.average_position_difference_km
             },
             performance_range_ms: {
-                min: Math.min(...comparison.estimators.map(e => e.computation_time_ms || Infinity)),
-                max: Math.max(...comparison.estimators.map(e => e.computation_time_ms || 0)),
+                min: computationTimes.length > 0 ? Math.min(...computationTimes) : 0,
+                max: computationTimes.length > 0 ? Math.max(...computationTimes) : 0,
                 average: comparison.statistics.average_computation_time_ms
             },
             recommendations: this.generateRecommendations(comparison)
@@ -312,12 +324,22 @@ export class ComparisonMetrics {
                 computation_time: e.computation_time_ms?.toFixed(2) + ' ms'
             })),
             differences: comparison.pairwise_differences.map(d => ({
-                comparison: `${d.estimator1} vs ${d.estimator2}`,
-                position_diff_km: d.position_difference.total_3d_distance_km.toFixed(3),
-                horizontal_diff_km: d.position_difference.horizontal_distance_km.toFixed(3),
-                altitude_diff_km: d.position_difference.altitude_difference_km.toFixed(3)
+                comparison: d.comparison || `${d.estimator1} vs ${d.estimator2}`,
+                position_diff_km: this.getDifferenceValue(d, 'total_3d_distance_km', 'position_diff_km').toFixed(3),
+                horizontal_diff_km: this.getDifferenceValue(d, 'horizontal_distance_km', 'horizontal_diff_km').toFixed(3),
+                altitude_diff_km: this.getDifferenceValue(d, 'altitude_difference_km', 'altitude_diff_km').toFixed(3)
             })),
             summary: comparison.summary
         };
+    }
+
+    /**
+     * Read a numeric difference value from either raw metrics or formatted fixtures.
+     * @private
+     */
+    static getDifferenceValue(diff, metricKey, formattedKey) {
+        const rawValue = diff.position_difference?.[metricKey] ?? diff[formattedKey] ?? 0;
+        const numericValue = Number(rawValue);
+        return Number.isFinite(numericValue) ? numericValue : 0;
     }
 }

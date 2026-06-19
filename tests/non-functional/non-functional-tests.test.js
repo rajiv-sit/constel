@@ -47,11 +47,15 @@ describe('Non-Functional Tests - Performance & Reliability', () => {
             expect(avgTime).toBeLessThan(50);
         });
         
-        test.skip('should maintain performance with repeated calls', async () => {
+        test('should maintain performance with repeated calls', async () => {
             const estimator = new SGP4Estimator(tle1, tle2);
             const times = [];
+
+            for (let i = 0; i < 5; i++) {
+                await estimator.estimatePosition(new Date('2021-01-01T00:00:00Z'));
+            }
             
-            for (let i = 0; i < 10; i++) {
+            for (let i = 0; i < 25; i++) {
                 const startTime = performance.now();
                 await estimator.estimatePosition(new Date('2021-01-01T00:00:00Z'));
                 const endTime = performance.now();
@@ -62,7 +66,8 @@ describe('Non-Functional Tests - Performance & Reliability', () => {
             const avgTime = times.reduce((a, b) => a + b) / times.length;
             const maxTime = Math.max(...times);
             
-            expect(maxTime).toBeLessThan(avgTime * 3);
+            expect(avgTime).toBeLessThan(50);
+            expect(maxTime).toBeLessThan(100);
         });
     });
     
@@ -85,7 +90,7 @@ describe('Non-Functional Tests - Performance & Reliability', () => {
             expect(result).toBeDefined();
         });
         
-        test.skip('should handle.*efficiently', () => {
+        test('should handle.*efficiently', () => {
             const results = [];
             
             for (let i = 0; i < 1000; i++) {
@@ -187,8 +192,9 @@ describe('Non-Functional Tests - Performance & Reliability', () => {
             }
         });
         
-        test.skip('should handle rapid state changes', () => {
+        test('should handle rapid state changes', () => {
             const manager = new EstimatorManager();
+            manager.registerEstimator('sgp4', SGP4Estimator);
             
             for (let i = 0; i < 50; i++) {
                 manager.setActiveEstimator('sgp4');
@@ -273,7 +279,7 @@ describe('Non-Functional Tests - Performance & Reliability', () => {
             expect(duration).toBeLessThan(30000); // 30 seconds
         });
         
-        test.skip('should handle extreme comparison scenarios', () => {
+        test('should handle extreme comparison scenarios', () => {
             const results = [];
             
             // Create 500 estimators

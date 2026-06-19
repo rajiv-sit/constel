@@ -4,11 +4,12 @@
  */
 
 // Mock localStorage
+const localStorageData = new Map();
 const localStorageMock = {
-  getItem: jest.fn(),
-  setItem: jest.fn(),
-  removeItem: jest.fn(),
-  clear: jest.fn(),
+  getItem: jest.fn((key) => localStorageData.has(key) ? localStorageData.get(key) : null),
+  setItem: jest.fn((key, value) => localStorageData.set(key, String(value))),
+  removeItem: jest.fn((key) => localStorageData.delete(key)),
+  clear: jest.fn(() => localStorageData.clear()),
 };
 global.localStorage = localStorageMock;
 
@@ -66,6 +67,7 @@ afterAll(() => {
 // Clear mocks after each test
 afterEach(() => {
   jest.clearAllMocks();
+  localStorageData.clear();
   localStorageMock.getItem.mockClear();
   localStorageMock.setItem.mockClear();
   localStorageMock.removeItem.mockClear();

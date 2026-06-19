@@ -66,12 +66,14 @@ export const gstime = jest.fn((date) => {
 });
 
 export const eciToGeodetic = jest.fn((eci, gmst) => {
+  const offset = eci ? (eci.x + 6045.7) / 100 : 0;
+
   // Return in radians (as satellite.js does)
   // Note: 5.9314 radians = 339.84 degrees, which wraps to -20.16 degrees
   return {
-    latitude: 0.9016,  // radians (~51.64 degrees)
-    longitude: -0.3522, // radians (~-20.16 degrees, normalized)
-    height: 408.5,     // km
+    latitude: 0.9016 + (offset * 0.01),  // radians
+    longitude: -0.3522 + (offset * 0.01), // radians
+    height: 408.5 + offset,     // km
   };
 });
 

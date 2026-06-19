@@ -15,14 +15,12 @@ describe('Enhanced Coverage - Edge Cases and Integration', () => {
     // ==================== BaseEstimator Edge Cases ====================
     
     describe('BaseEstimator Edge Cases', () => {
-        test.skip('should handle null TLE gracefully', () => {
-            const estimator = new SGP4Estimator(null, null);
-            expect(() => estimator.validateTLE()).toThrow();
+        test('should handle null TLE gracefully', () => {
+            expect(() => new SGP4Estimator(null, null)).toThrow();
         });
         
-        test.skip('should handle empty string TLE', () => {
-            const estimator = new SGP4Estimator('', '');
-            expect(() => estimator.validateTLE()).toThrow();
+        test('should handle empty string TLE', () => {
+            expect(() => new SGP4Estimator('', '')).toThrow();
         });
         
         test('should handle very old TLE dates', () => {
@@ -72,7 +70,7 @@ describe('Enhanced Coverage - Edge Cases and Integration', () => {
             expect(result).toBeDefined();
         });
         
-        test.skip('should handle rapid successive estimations', async () => {
+        test('should handle rapid successive estimations', async () => {
             const estimator = new SGP4Estimator(tle1, tle2);
             const date1 = new Date('2021-01-01T00:00:00Z');
             const date2 = new Date('2021-01-01T00:00:01Z');
@@ -85,10 +83,10 @@ describe('Enhanced Coverage - Edge Cases and Integration', () => {
             expect(result1.position).not.toEqual(result2.position);
         });
         
-        test.skip('should handle invalid date gracefully', async () => {
+        test('should handle invalid date gracefully', async () => {
             const estimator = new SGP4Estimator(tle1, tle2);
             
-            expect(() => estimator.estimatePosition(null)).toThrow();
+            await expect(estimator.estimatePosition(null)).rejects.toThrow();
         });
     });
     
@@ -121,7 +119,7 @@ describe('Enhanced Coverage - Edge Cases and Integration', () => {
             }
         });
         
-        test.skip('should retry on transient failure', async () => {
+        test('should retry on transient failure', async () => {
             const estimator = new SkyfieldEstimator(tle1, tle2, { 
                 maxRetries: 3,
                 retryDelay: 10
@@ -198,6 +196,7 @@ describe('Enhanced Coverage - Edge Cases and Integration', () => {
         
         test('should handle comparison with single estimator', async () => {
             const manager = new EstimatorManager();
+            manager.registerEstimator('sgp4', SGP4Estimator);
             const tle1 = '1 25544U 98067A   21001.00000000  .00002182  00000-0  41420-4 0  9990';
             const tle2 = '2 25544  51.6461 339.8014 0002571  34.5857 120.4689 15.48919393 12345';
             
@@ -207,12 +206,12 @@ describe('Enhanced Coverage - Edge Cases and Integration', () => {
             expect(results.length).toBe(1);
         });
         
-        test.skip('should handle comparison with empty estimator list', async () => {
+        test('should handle comparison with empty estimator list', async () => {
             const manager = new EstimatorManager();
             const tle1 = '1 25544U 98067A   21001.00000000  .00002182  00000-0  41420-4 0  9990';
             const tle2 = '2 25544  51.6461 339.8014 0002571  34.5857 120.4689 15.48919393 12345';
             
-            expect(() => manager.compareEstimators([], tle1, tle2, new Date())).toThrow();
+            await expect(manager.compareEstimators([], tle1, tle2, new Date())).rejects.toThrow();
         });
     });
     
@@ -294,8 +293,9 @@ describe('Enhanced Coverage - Edge Cases and Integration', () => {
     // ==================== Integration Tests ====================
     
     describe('Integration - Full Workflow', () => {
-        test.skip('should complete full estimation workflow', async () => {
+        test('should complete full estimation workflow', async () => {
             const manager = new EstimatorManager();
+            manager.registerEstimator('sgp4', SGP4Estimator);
             const tle1 = '1 25544U 98067A   21001.00000000  .00002182  00000-0  41420-4 0  9990';
             const tle2 = '2 25544  51.6461 339.8014 0002571  34.5857 120.4689 15.48919393 12345';
             const date = new Date('2021-01-01T00:00:00Z');
@@ -310,8 +310,9 @@ describe('Enhanced Coverage - Edge Cases and Integration', () => {
             expect(result.position).toBeDefined();
         });
         
-        test.skip('should handle estimator switching workflow', async () => {
+        test('should handle estimator switching workflow', async () => {
             const manager = new EstimatorManager();
+            manager.registerEstimator('sgp4', SGP4Estimator);
             const tle1 = '1 25544U 98067A   21001.00000000  .00002182  00000-0  41420-4 0  9990';
             const tle2 = '2 25544  51.6461 339.8014 0002571  34.5857 120.4689 15.48919393 12345';
             const date = new Date('2021-01-01T00:00:00Z');
@@ -334,31 +335,19 @@ describe('Enhanced Coverage - Edge Cases and Integration', () => {
     // ==================== Error Recovery Tests ====================
     
     describe('Error Recovery and Resilience', () => {
-        test.skip('should recover from estimation error', async () => {
-            const estimator = new SGP4Estimator('', '');
-            
-            try {
-                await estimator.estimatePosition(new Date());
-            } catch (error) {
-                expect(error).toBeDefined();
-            }
-            
-            // Should still be usable after error
-            expect(estimator).toBeDefined();
+        test('should recover from estimation error', async () => {
+            expect(() => new SGP4Estimator('', '')).toThrow();
         });
         
-        test.skip('should handle rapid error conditions', async () => {
-            const estimator = new SGP4Estimator('', '');
-            
-            const promises = [];
+        test('should handle rapid error conditions', async () => {
+            const attempts = [];
             for (let i = 0; i < 5; i++) {
-                promises.push(
-                    estimator.estimatePosition(new Date()).catch(e => e)
-                );
+                attempts.push(() => new SGP4Estimator('', ''));
             }
             
-            const results = await Promise.all(promises);
-            expect(results).toHaveLength(5);
+            for (const attempt of attempts) {
+                expect(attempt).toThrow();
+            }
         });
     });
     

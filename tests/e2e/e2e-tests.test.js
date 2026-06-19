@@ -7,11 +7,18 @@ import { SGP4Estimator } from '../../src/satellite/estimators/sgp4/sgp4-estimato
 import { SkyfieldEstimator } from '../../src/satellite/estimators/skyfield/skyfield-estimator.js';
 import { OrekitEstimator } from '../../src/satellite/estimators/orekit/orekit-estimator.js';
 import { EstimatorManager } from '../../src/core/estimator-manager.js';
+import { estimatorManager } from '../../src/core/estimator-manager.js';
 import { ComparisonMetrics } from '../../src/core/comparison-metrics.js';
 import { ComparisonPanel } from '../../src/ui/comparison-panel.js';
 import { EstimatorSelector } from '../../src/ui/estimator-selector.js';
 
 describe('E2E Tests - Complete User Workflows', () => {
+    beforeEach(() => {
+        estimatorManager.registerEstimator('sgp4', SGP4Estimator);
+        estimatorManager.registerEstimator('skyfield', SkyfieldEstimator);
+        estimatorManager.registerEstimator('orekit', OrekitEstimator);
+        estimatorManager.setActiveEstimator('sgp4');
+    });
     
     // ==================== Basic Workflow ====================
     
@@ -33,7 +40,7 @@ describe('E2E Tests - Complete User Workflows', () => {
             expect(result.position.altitude).toBeGreaterThan(0);
         });
         
-        test.skip('should track satellite over multiple time points', async () => {
+        test('should track satellite over multiple time points', async () => {
             const tle1 = '1 25544U 98067A   21001.00000000  .00002182  00000-0  41420-4 0  9990';
             const tle2 = '2 25544  51.6461 339.8014 0002571  34.5857 120.4689 15.48919393 12345';
             const estimator = new SGP4Estimator(tle1, tle2);
@@ -85,8 +92,9 @@ describe('E2E Tests - Complete User Workflows', () => {
             expect(comparison.summary).toBeDefined();
         });
         
-        test.skip('should handle estimator switching workflow', async () => {
+        test('should handle estimator switching workflow', async () => {
             const manager = new EstimatorManager();
+            manager.registerEstimator('sgp4', SGP4Estimator);
             const tle1 = '1 25544U 98067A   21001.00000000  .00002182  00000-0  41420-4 0  9990';
             const tle2 = '2 25544  51.6461 339.8014 0002571  34.5857 120.4689 15.48919393 12345';
             const date = new Date('2021-01-01T00:00:00Z');
@@ -245,7 +253,7 @@ describe('E2E Tests - Complete User Workflows', () => {
             expect(diff.total_3d_distance_km).toBeGreaterThan(10000);
         });
         
-        test.skip('should handle massive comparison datasets', () => {
+        test('should handle massive comparison datasets', () => {
             const results = [];
             
             // Create 1000 estimators
@@ -270,8 +278,9 @@ describe('E2E Tests - Complete User Workflows', () => {
             expect(endTime - startTime).toBeLessThan(30000); // Should complete in < 30 seconds
         });
         
-        test.skip('should handle rapid state changes and recovery', async () => {
+        test('should handle rapid state changes and recovery', async () => {
             const manager = new EstimatorManager();
+            manager.registerEstimator('sgp4', SGP4Estimator);
             const tle1 = '1 25544U 98067A   21001.00000000  .00002182  00000-0  41420-4 0  9990';
             const tle2 = '2 25544  51.6461 339.8014 0002571  34.5857 120.4689 15.48919393 12345';
             

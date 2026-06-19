@@ -122,6 +122,10 @@ export class EstimatorManager {
      * @returns {Promise<Array>} Comparison results
      */
     async compareEstimators(estimatorNames, tleLine1, tleLine2, dateTime) {
+        if (!Array.isArray(estimatorNames) || estimatorNames.length === 0) {
+            throw new Error('At least one estimator is required for comparison');
+        }
+
         const results = [];
         
         for (const name of estimatorNames) {

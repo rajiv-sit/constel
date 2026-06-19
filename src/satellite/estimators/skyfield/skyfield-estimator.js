@@ -19,8 +19,15 @@ export class SkyfieldEstimator extends BaseEstimator {
     constructor(tleLine1, tleLine2, options = {}) {
         super('Skyfield', tleLine1, tleLine2);
         
-        this.backendUrl = options.backendUrl || '/api/satellite/estimate/skyfield';
-        this.timeout = options.timeout || 5000;
+        this.options = {
+            backendUrl: '/api/satellite/estimate/skyfield',
+            timeout: 5000,
+            maxRetries: 0,
+            retryDelay: 0,
+            ...options
+        };
+        this.backendUrl = this.options.backendUrl;
+        this.timeout = this.options.timeout;
         this.isAvailable = false;
         
         // Update metadata

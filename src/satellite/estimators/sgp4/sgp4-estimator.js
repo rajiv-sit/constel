@@ -27,7 +27,7 @@ export class SGP4Estimator extends BaseEstimator {
         this.metadata = {
             algorithm: 'SGP4',
             accuracy_km: 5,
-            velocity_available: false,  // Numerical differentiation only
+            velocity_available: true,
             uncertainty_available: false,
             backend_required: false,
             description: 'Standard SGP4 propagation (current implementation)'
@@ -58,6 +58,10 @@ export class SGP4Estimator extends BaseEstimator {
         const startTime = performance.now();
         
         try {
+            if (!(dateTime instanceof Date) || Number.isNaN(dateTime.getTime())) {
+                throw new Error('dateTime must be a valid Date');
+            }
+
             if (!this.satrec) {
                 throw new Error('Satellite record not initialized');
             }
@@ -68,6 +72,9 @@ export class SGP4Estimator extends BaseEstimator {
             if (!eci.position) {
                 throw new Error('SGP4 propagation failed - no position returned');
             }
+            if (!eci.velocity) {
+                throw new Error('SGP4 propagation failed - no velocity returned');
+            }
             
             // Convert ECI to geodetic coordinates
             const gmst = satellite.gstime(dateTime);
@@ -76,13 +83,18 @@ export class SGP4Estimator extends BaseEstimator {
             // Convert to degrees and km
             const position = [
                 this.radiansToDegrees(geo.latitude),
-                this.radiansToDegrees(geo.longitude),
+                this.normalizeLongitude(this.radiansToDegrees(geo.longitude)),
                 geo.height  // Already in km
+            ];
+            const velocity = [
+                eci.velocity.x,
+                eci.velocity.y,
+                eci.velocity.z
             ];
             
             const computationTime = performance.now() - startTime;
             
-            return new EstimationResult(position, null, null, {
+            return new EstimationResult(position, velocity, null, {
                 algorithm: 'SGP4',
                 computation_time_ms: computationTime
             });
@@ -138,6 +150,16 @@ export class SGP4Estimator extends BaseEstimator {
      */
     radiansToDegrees(radians) {
         return (radians * 180) / Math.PI;
+    }
+
+    /**
+     * Normalize longitude to the conventional [-180, 180] range.
+     * @private
+     * @param {number} degrees - Longitude in degrees
+     * @returns {number} Normalized longitude in degrees
+     */
+    normalizeLongitude(degrees) {
+        return ((((degrees + 180) % 360) + 360) % 360) - 180;
     }
     
     /**

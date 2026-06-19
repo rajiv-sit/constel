@@ -396,10 +396,16 @@ export class ComparisonPanel {
         let html = '<h3>Position Differences</h3>';
         
         for (const diff of data.pairwise_differences) {
+            const label = diff.comparison || `${diff.estimator1} vs ${diff.estimator2}`;
+            const positionDifference = ComparisonMetrics.getDifferenceValue(
+                diff,
+                'total_3d_distance_km',
+                'position_diff_km'
+            );
             html += `
                 <div class="difference-row">
-                    <div class="difference-label">${diff.estimator1} vs ${diff.estimator2}</div>
-                    <div class="difference-value">${diff.position_difference.total_3d_distance_km.toFixed(3)} km</div>
+                    <div class="difference-label">${label}</div>
+                    <div class="difference-value">${positionDifference.toFixed(3)} km</div>
                 </div>
             `;
         }

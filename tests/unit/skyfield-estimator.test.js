@@ -171,7 +171,8 @@ describe('SkyfieldEstimator', () => {
             expect(result.uncertainty.velocity_km_s).toBe(0.05);
         });
         
-        test.skip('should throw error if backend unavailable', async () => {
+        test('should throw error if backend unavailable', async () => {
+            mockFetchError(new Error('Backend unavailable'));
             const estimator = new SkyfieldEstimator(TLE1, TLE2);
             estimator.isAvailable = false;
             const dateTime = new Date('2021-01-01T00:00:00Z');

@@ -19,8 +19,13 @@ export class OrekitEstimator extends BaseEstimator {
     constructor(tleLine1, tleLine2, options = {}) {
         super('Orekit', tleLine1, tleLine2);
         
-        this.backendUrl = options.backendUrl || '/api/satellite/estimate/orekit';
-        this.timeout = options.timeout || 10000;
+        this.options = {
+            backendUrl: '/api/satellite/estimate/orekit',
+            timeout: 10000,
+            ...options
+        };
+        this.backendUrl = this.options.backendUrl;
+        this.timeout = this.options.timeout;
         this.isAvailable = false;
         
         // Update metadata
