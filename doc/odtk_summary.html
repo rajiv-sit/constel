@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Summary of Orbit Determination Tool Kit: Theory & Algorithms (2020)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; line-height: 1.6; padding: 24px; color: #111; background: #f9f9f9; }
+    .container { max-width: 900px; margin: 0 auto; background: #fff; padding: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    h1 { font-size: 1.6rem; margin-bottom: 0.2rem; }
+    h2 { margin-top: 1.6rem; border-bottom: 1px solid #eee; padding-bottom: 6px; }
+    h3 { margin-top: 1.2rem; }
+    p.lead { margin-top: 0.2rem; color: #333; }
+    ul { margin-left: 1.2rem; }
+    .muted { color: #555; font-size: 0.95rem; }
+    .note { background:#f1f8ff; border-left:4px solid #58a; padding:10px; margin:12px 0; }
+    footer { margin-top: 24px; font-size: 0.9rem; color: #666; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Summary of <em>Orbit Determination Tool Kit: Theory &amp; Algorithms</em> (2020)</h1>
+    <p class="lead">This 414-page technical reference describes the mathematical foundations, estimation theory, force models, measurement models, and algorithms used in the <strong>Orbit Determination Tool Kit (ODTK)</strong>, a professional software suite for determining and predicting spacecraft orbits from tracking data.</p>
+
+    <h2>Main Purpose</h2>
+    <p>The document explains how ODTK estimates spacecraft states (position, velocity, and related parameters) from observations while accounting for uncertainties in dynamics, measurements, and environmental effects. It covers both classical and modern orbit determination techniques.</p>
+
+    <hr>
+
+    <h2>Major Topics</h2>
+
+    <h3>1. Orbit Determination Methods</h3>
+    <p class="muted">The text introduces several classes of orbit determination techniques:</p>
+    <ul>
+      <li>Initial Orbit Determination (IOD)</li>
+      <li>Least Squares (LS)</li>
+      <li>Sequential Processing (SP)</li>
+      <li>Batch filtering / sequential least squares</li>
+      <li>Optimal orbit determination based on estimation theory and Kalman filtering</li>
+    </ul>
+
+    <hr>
+
+    <h3>2. Estimation Theory &amp; Kalman Filtering</h3>
+    <p class="muted">A large portion of the book develops the statistical foundations of orbit estimation:</p>
+    <ul>
+      <li>Gaussian probability distributions</li>
+      <li>Covariance and uncertainty propagation</li>
+      <li>Fundamental theorem of estimation</li>
+      <li>Kalman filter derivation</li>
+      <li>Sequential filtering</li>
+      <li>Fixed-interval and variable-lag smoothers</li>
+      <li>State-space transformations and observability concepts</li>
+    </ul>
+    <p>These chapters form the theoretical core of ODTK's estimation engine.</p>
+
+    <hr>
+
+    <h3>3. Stochastic Modeling</h3>
+    <p class="muted">The document models uncertainties as stochastic processes, including:</p>
+    <ul>
+      <li>Gauss-Markov processes</li>
+      <li>Vasicek processes</li>
+      <li>Brownian motion</li>
+      <li>White noise</li>
+      <li>Clock noise models</li>
+    </ul>
+
+    <hr>
+
+    <h3>4. Spacecraft Dynamics &amp; Force Models</h3>
+    <p class="muted">The book develops detailed physical models affecting spacecraft motion:</p>
+    <ul>
+      <li>Two-body orbital motion</li>
+      <li>Earth gravity field modeling</li>
+      <li>Lunar gravity</li>
+      <li>Atmospheric drag and lift</li>
+      <li>Solar radiation pressure</li>
+      <li>GPS-specific solar pressure models</li>
+      <li>Impulsive and finite-duration maneuvers (thruster burns)</li>
+    </ul>
+    <p>A significant emphasis is placed on uncertainty modeling for these forces.</p>
+
+    <hr>
+
+    <h3>5. State Transition &amp; Sensitivity Analysis</h3>
+    <p>Methods are provided for computing:</p>
+    <ul>
+      <li>State transition matrices</li>
+      <li>Variational equations</li>
+      <li>Partial derivatives with respect to dynamic parameters</li>
+      <li>Error propagation through orbital dynamics</li>
+    </ul>
+
+    <hr>
+
+    <h3>6. Ground Station &amp; Geometry Models</h3>
+    <ul>
+      <li>Earth ellipsoid models</li>
+      <li>Geodetic and geocentric coordinates</li>
+      <li>Station location modeling</li>
+      <li>Topocentric coordinate systems</li>
+      <li>Observation geometry and line-of-sight calculations</li>
+    </ul>
+
+    <hr>
+
+    <h3>7. Tracking Measurement Models</h3>
+    <p class="muted">A major section develops measurement equations used by orbit determination systems:</p>
+    <ul>
+      <li>Azimuth/elevation angles</li>
+      <li>Range</li>
+      <li>Doppler</li>
+      <li>TDOA (Time Difference of Arrival)</li>
+      <li>FDOA (Frequency Difference of Arrival)</li>
+      <li>DSN measurements</li>
+      <li>TDRSS tracking</li>
+      <li>GPS pseudorange</li>
+      <li>GPS carrier phase measurements</li>
+    </ul>
+
+    <hr>
+
+    <h3>8. Atmospheric &amp; Propagation Effects</h3>
+    <ul>
+      <li>Tropospheric delay</li>
+      <li>Ionospheric delay</li>
+      <li>Atmospheric thermodynamics</li>
+      <li>Solar corona effects</li>
+      <li>Relativistic corrections in GPS measurements</li>
+    </ul>
+
+    <hr>
+
+    <h3>9. Least Squares Orbit Determination</h3>
+    <ul>
+      <li>Batch least-squares estimation</li>
+      <li>Normal equations</li>
+      <li>Numerical solution methods</li>
+      <li>Limitations of least-squares approaches</li>
+      <li>Data editing and residual screening techniques</li>
+    </ul>
+
+    <hr>
+
+    <h3>10. Initial Orbit Determination (IOD)</h3>
+    <ul>
+      <li>Herrick–Gibbs method</li>
+      <li>Gooding method</li>
+      <li>Lambert-based approaches</li>
+      <li>Treatment of measurement noise and outliers</li>
+    </ul>
+
+    <h2>Overall Takeaway</h2>
+    <p>This document is essentially a <strong>comprehensive mathematical specification of ODTK's orbit determination algorithms</strong>. It combines:</p>
+    <ol>
+      <li><strong>Estimation theory</strong> (Kalman filters, covariance analysis, smoothing)</li>
+      <li><strong>Orbital dynamics</strong> (gravity, drag, solar pressure, maneuvers)</li>
+      <li><strong>Measurement modeling</strong> (range, Doppler, GPS, TDRSS, TDOA/FDOA)</li>
+      <li><strong>Statistical uncertainty modeling</strong></li>
+      <li><strong>Operational orbit determination techniques</strong></li>
+    </ol>
+    <p>It is aimed primarily at aerospace engineers, astrodynamicists, navigation specialists, and developers implementing high-precision spacecraft orbit determination systems.</p>
+
+    <div class="note">
+      <strong>If you'd like:</strong>
+      <ul>
+        <li>a <strong>5-page executive summary</strong></li>
+        <li>a <strong>chapter-by-chapter summary</strong></li>
+        <li>a <strong>study guide highlighting the most important equations and concepts</strong></li>
+      </ul>
+    </div>
+
+    <footer>Generated summary — ODTK: Theory &amp; Algorithms (2020)</footer>
+  </div>
+</body>
+</html>

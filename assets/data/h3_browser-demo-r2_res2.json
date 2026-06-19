@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "satellite-sim.h3.tessellation.v1",
+  "schema": "satellite-sim.h3.tessellation.v1",
+  "profile": {
+    "id": "browser-demo-r2",
+    "name": "Browser Demo R2",
+    "description": "Demo H3 profile",
+    "resolution": 2,
+    "defaultResolution": 2,
+    "selectableResolutions": [0,1,2],
+    "coverageMode": "CENTER",
+    "maxCells": 250,
+    "extent": {"type":"global"},
+    "classification": "center",
+    "forbiddenAreaCount": 0,
+    "statuses": ["allowed","forbidden"]
+  },
+  "cells": [
+    {
+      "id": "8928308280fffff",
+      "resolution": 2,
+      "center": {"latitudeDeg": 0.0, "longitudeDeg": 0.0},
+      "status": "allowed",
+      "forbiddenAreaIds": [],
+      "style": {"fill": "rgba(0,200,0,0.12)", "stroke": "#004400"},
+      "boundary": [
+        {"latitudeDeg": -0.5, "longitudeDeg": -0.5},
+        {"latitudeDeg": -0.5, "longitudeDeg": 0.5},
+        {"latitudeDeg": 0.5, "longitudeDeg": 0.5},
+        {"latitudeDeg": 0.5, "longitudeDeg": -0.5}
+      ]
+    },
+    {
+      "id": "8928308283fffff",
+      "resolution": 2,
+      "center": {"latitudeDeg": 10.0, "longitudeDeg": 10.0},
+      "status": "forbidden",
+      "forbiddenAreaIds": ["FA1"],
+      "style": {"fill": "rgba(255,80,80,0.3)", "stroke": "#880000"},
+      "boundary": [
+        {"latitudeDeg": 9.6, "longitudeDeg": 9.6},
+        {"latitudeDeg": 9.6, "longitudeDeg": 10.4},
+        {"latitudeDeg": 10.4, "longitudeDeg": 10.4},
+        {"latitudeDeg": 10.4, "longitudeDeg": 9.6}
+      ]
+    }
+  ],
+  "forbiddenAreas": [],
+  "provenance": {"library": "h3", "h3Version": "unknown", "config": "h3_regions.json", "configDigest": null},
+  "stats": {"cellCount": 2, "forbiddenCellCount": 1, "totalCells": 2, "matchedCells": 2, "returnedCells": 2, "truncated": false}
+}

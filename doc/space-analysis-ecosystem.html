@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open-Source Space Analysis Ecosystem - STK Alternatives</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #e0e0e0;
+            background: #0d1117;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #161b22;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            overflow: hidden;
+            border: 1px solid #30363d;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1f6feb 0%, #388bfd 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .intro {
+            background: #0d1117;
+            padding: 20px;
+            border-left: 4px solid #1f6feb;
+            margin-bottom: 40px;
+            border-radius: 5px;
+            border: 1px solid #30363d;
+        }
+        
+        .intro h2 {
+            color: #58a6ff;
+            margin-bottom: 10px;
+        }
+        
+        .intro p {
+            color: #c9d1d9;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+        }
+        
+        .section h2 {
+            color: #58a6ff;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #30363d;
+        }
+        
+        .section > p {
+            color: #8b949e;
+            margin-bottom: 20px;
+        }
+        
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .tool-card {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .tool-card:hover {
+            box-shadow: 0 5px 20px rgba(31, 111, 235, 0.3);
+            border-color: #58a6ff;
+            transform: translateY(-5px);
+        }
+        
+        .tool-card h3 {
+            color: #58a6ff;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        .tool-card ul {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 15px;
+        }
+        
+        .tool-card li {
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+            color: #c9d1d9;
+        }
+        
+        .tool-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #58a6ff;
+            font-weight: bold;
+        }
+        
+        .tool-link {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 16px;
+            background: #1f6feb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            border: 1px solid #1f6feb;
+        }
+        
+        .tool-link:hover {
+            background: #388bfd;
+            border-color: #58a6ff;
+            box-shadow: 0 3px 10px rgba(31, 111, 235, 0.4);
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: #0d1117;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            border: 1px solid #30363d;
+        }
+        
+        .comparison-table th {
+            background: #1f6feb;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .comparison-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #30363d;
+            color: #c9d1d9;
+        }
+        
+        .comparison-table tr:hover {
+            background: #161b22;
+        }
+        
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .recommendation {
+            background: #0d1117;
+            border-left: 4px solid #3fb950;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 30px 0;
+            border: 1px solid #30363d;
+        }
+        
+        .recommendation h3 {
+            color: #3fb950;
+            margin-bottom: 10px;
+        }
+        
+        .recommendation h4 {
+            color: #58a6ff;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .recommendation p {
+            color: #8b949e;
+            margin-bottom: 10px;
+        }
+        
+        .recommendation ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .recommendation li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #c9d1d9;
+        }
+        
+        .recommendation li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #3fb950;
+            font-weight: bold;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #1f6feb;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            border: 1px solid #1f6feb;
+        }
+        
+        .badge.python {
+            background: #3776ab;
+            border-color: #3776ab;
+        }
+        
+        .badge.java {
+            background: #007396;
+            border-color: #007396;
+        }
+        
+        .badge.cpp {
+            background: #00599c;
+            border-color: #00599c;
+        }
+        
+        .badge.rust {
+            background: #ce422b;
+            border-color: #ce422b;
+        }
+        
+        .badge.web {
+            background: #f7df1e;
+            color: #333;
+            border-color: #f7df1e;
+        }
+        
+        footer {
+            background: #0d1117;
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid #30363d;
+            color: #8b949e;
+        }
+        
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #30363d, transparent);
+            margin: 40px 0;
+        }
+        
+        .highlight {
+            background: #3d2817;
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: #d29922;
+        }
+        
+        pre {
+            background: #0d1117;
+            color: #c9d1d9;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #30363d;
+            margin: 10px 0;
+        }
+        
+        code {
+            color: #79c0ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛰️ Open-Source Space Analysis Ecosystem</h1>
+            <p>Linux-Native Alternatives to STK for Orbital Mechanics & Mission Design</p>
+        </header>
+        
+        <div class="content">
+            <div class="intro">
+                <h2>Overview</h2>
+                <p>If your goal is <span class="highlight">orbital mechanics</span>, <span class="highlight">constellation analysis</span>, <span class="highlight">access calculations</span>, or <span class="highlight">satellite mission design</span>, the open-source space-analysis ecosystem offers powerful Linux-native tools that rival commercial solutions like STK.</p>
+                <p style="margin-top: 10px;">This guide covers libraries, mission design tools, visualization frameworks, and operations platforms suitable for Ubuntu/WSL2 environments.</p>
+            </div>
+            
+            <!-- STK Positioning Section -->
+            <div style="background: #0d1117; border-left: 4px solid #f85149; padding: 20px; border-radius: 5px; margin-bottom: 40px; border: 1px solid #30363d;">
+                <h2 style="color: #f85149; margin-bottom: 15px;">📍 Where STK Fits</h2>
+                <p style="color: #c9d1d9; margin-bottom: 15px;"><strong>STK (Systems Tool Kit)</strong> is a <strong style="color: #f85149;">commercial, integrated platform</strong> that spans <strong>ALL</strong> categories in this guide:</p>
+                <ul style="list-style: none; padding-left: 0; color: #c9d1d9;">
+                    <li style="padding: 8px 0; padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0; color: #f85149;">▸</span>
+                        <strong>Full Mission Analysis & Astrodynamics Tools</strong> — STK Astrogator module
+                    </li>
+                    <li style="padding: 8px 0; padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0; color: #f85149;">▸</span>
+                        <strong>Professional Astrodynamics Libraries</strong> — STK Components (core engine)
+                    </li>
+                    <li style="padding: 8px 0; padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0; color: #f85149;">▸</span>
+                        <strong>Constellation & Coverage Analysis</strong> — STK Coverage module
+                    </li>
+                    <li style="padding: 8px 0; padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0; color: #f85149;">▸</span>
+                        <strong>Visualization Tools</strong> — STK's 3D globe and visualization engine
+                    </li>
+                    <li style="padding: 8px 0; padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0; color: #f85149;">▸</span>
+                        <strong>Orbit Determination & Tracking</strong> — STK's OD and estimation tools
+                    </li>
+                </ul>
+                <p style="color: #8b949e; margin-top: 15px;"><strong>Key Difference:</strong> STK is a <strong>monolithic, integrated suite</strong> ($10,000+/year) that combines all these capabilities in one GUI. The open-source ecosystem requires <strong>combining multiple specialized tools</strong> (all free) to achieve similar functionality.</p>
+                <div style="margin-top: 15px;">
+                    <a href="https://help.agi.com/" class="tool-link" target="_blank">🌐 STK Help & Documentation</a>
+                </div>
+            </div>
+            
+            <!-- Full Mission Analysis Section -->
+            <div class="section">
+                <h2>Full Mission Analysis & Astrodynamics Tools</h2>
+                <p>Complete frameworks for orbit propagation, maneuver design, and mission planning.</p>
+                
+                <div class="tool-grid">
+                    <div class="tool-card">
+                        <h3>GMAT</h3>
+                        <div style="margin-bottom: 10px;">
+                            <span class="badge">Open Source</span>
+                            <span class="badge cpp">C++</span>
+                        </div>
+                        <ul>
+                            <li>Orbit propagation</li>
+                            <li>Maneuver design</li>
+                            <li>Interplanetary missions</li>
+                            <li>Closest free alternative to STK Astrogator</li>
+                            <li>NASA-developed</li>
+                            <li>Cross-platform (Linux, Windows, macOS)</li>
+                        </ul>
+                        <a href="https://etd.gsfc.nasa.gov/capabilities/capabilities-listing/general-mission-analysis-tool-gmat/" class="tool-link" target="_blank">🌐 GMAT Website</a>
+                        <a href="https://github.com/nasa/gmat" class="tool-link" target="_blank">📥 GitHub Repository</a>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <h3>Basilisk</h3>
+                        <div style="margin-bottom: 10px;">
+                            <span class="badge">Open Source</span>
+                            <span class="badge python">Python</span>
+                        </div>
+                        <ul>
+                            <li>High-fidelity spacecraft simulation</li>
+                            <li>Python interface</li>
+                            <li>Dynamics + flight software simulation</li>
+                            <li>Excellent for research and spacecraft GNC</li>
+                            <li>University of Colorado developed</li>
+                        </ul>
+                        <a href="https://github.com/AVSLab/basilisk" class="tool-link" target="_blank">📥 GitHub Repository</a>
+                        <a href="https://avslab.github.io/basilisk/" class="tool-link" target="_blank">🌐 Basilisk Docs</a>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <h3>OpenSatKit</h3>
+                        <div style="margin-bottom: 10px;">
+                            <span class="badge">Open Source</span>
+                            <span class="badge python">Python</span>
+                        </div>
+                        <ul>
+                            <li>Mission operations framework</li>
+                            <li>Built around open-source components</li>
+                            <li>Good for educational prototypes</li>
+                            <li>Operational mission planning</li>
+                            <li>Modular architecture</li>
+                        </ul>
+                        <a href="https://github.com/OpenSatKit/OpenSatKit" class="tool-link" target="_blank">📥 GitHub Repository</a>
+                        <a href="https://opensatkit.github.io/" class="tool-link" target="_blank">🌐 OpenSatKit Docs</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <!-- Professional Libraries Section -->
+            <div class="section">
+                <h2>Professional Astrodynamics Libraries</h2>
+                <p>Robust libraries for integration into custom applications and workflows.</p>
+                
+                <div class="tool-grid">
+                    <div class="tool-card">
+                        <h3>Orekit</h3>
+                        <div style="margin-bottom: 10px;">
+                            <span class="badge java">Java</span>
+                            <span class="badge">Open Source</span>
+                        </div>
+                        <ul>
+                            <li><strong>Strongest STK Components alternative</strong></li>
+                            <li>Access calculations</li>
+                            <li>Visibility analysis</li>
+                            <li>TLE support</li>
+                            <li>Frames & time systems</li>
+                            <li>Orbit determination</li>
+                            <li>Maneuver planning</li>
+                            <li>Event detection</li>
+                            <li>Used in academia, agencies, industry</li>
+                        </ul>
+                        <a href="https://www.orekit.org/" class="tool-link" target="_blank">🌐 Orekit Website</a>
+                        <a href="https://github.com/CS-SI/Orekit" class="tool-link" target="_blank">📥 GitHub Repository</a>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <h3>Tudat</h3>
+                        <div style="margin-bottom: 10px;">
+                            <span class="badge cpp">C++</span>
+                            <span class="badge python">Python</span>
+                        </div>
+                        <ul>
+                            <li>Deep-space and orbital dynamics</li>
+                            <li>Estimation and navigation</li>
+                            <li>Very active research use</li>
+                            <li>Delft University developed</li>
+                            <li>High-performance computing</li>
+                            <li>Trajectory optimization</li>
+                        </ul>
+                        <a href="https://tudat.tudelft.nl/" class="tool-link" target="_blank">🌐 Tudat Website</a>
+                        <a href="https://github.com/tudat-team/tudat" class="tool-link" target="_blank">📥 GitHub Repository</a>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <h3>Nyx Space</h3>
+                        <div style="margin-bottom: 10px;">
+                            <span class="badge rust">Rust</span>
+                            <span class="badge">Modern</span>
+                        </div>
+                        <ul>
+                            <li>Modern Rust-based astrodynamics</li>
+                            <li>Orbit determination</li>
+                            <li>Trajectory design</li>
+                            <li>Growing ecosystem</li>
+                            <li>High performance</li>
+                            <li>Memory safe</li>
+                        </ul>
+                        <a href="https://github.com/nyx-space/nyx" class="tool-link" target="_blank">📥 GitHub Repository</a>
+                        <a href="https://docs.rs/nyx-space/" class="tool-link" target="_blank">📖 Documentation</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <!-- Python Ecosystem Section -->
+            <div class="section">
+                <h2>Python Ecosystem</h2>
+                <p>Lightweight, accessible libraries for rapid development and analysis.</p>
+                
+                <div class="tool-grid">
+                    <div class="tool-card">
+                        <h3>poliastro</h3>
+                        <div style="margin-bottom: 10px;">
+                            <span class="badge python">Python</span>
+                            <span class="badge">Educational</span>
+                        </div>
+                        <ul>
+                            <li>Built on Astropy</li>
+                            <li>Orbit mechanics</li>
+                            <li>Lambert solvers</li>
+                            <li>Maneuvers</li>
+                            <li>Educational and research friendly</li>
+                            <li>Easy to learn</li>
+                        </ul>
+                        <a href="https://www.poliastro.space/" class="tool-link" target="_blank">🌐 poliastro Website</a>
+                        <a href="https://github.com/poliastro/poliastro" class="tool-link" target="_blank">📥 GitHub Repository</a>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <h3>Skyfield</h3>
+                        <div style="margin-bottom: 10px;">
+                            <span class="badge python">Python</span>
+                            <span class="badge">Lightweight</span>
+                        </div>
+                        <ul>
+                            <li>Satellite positions</li>
+                            <li>TLE propagation</li>
+                            <li>Ground station visibility</li>
+                            <li>Astronomical calculations</li>
+                            <li>Very lightweight</li>
+                            <li>Excellent documentation</li>
+                        </ul>
+                        <a href="https://rhodesmill.org/skyfield/" class="tool-link" target="_blank">🌐 Skyfield Website</a>
+                        <a href="https://github.com/skyfielders/python-skyfield" class="tool-link" target="_blank">📥 GitHub Repository</a>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <h3>Astropy</h3>
+                        <div style="margin-bottom: 10px;">
+                            <span class="badge python">Python</span>
+                            <span class="badge">Foundation</span>
+                        </div>
+                        <ul>
+                            <li>Coordinate systems</li>
+                            <li>Time standards</li>
+                            <li>Ephemerides</li>
+                            <li>Foundation for many tools</li>
+                            <li>Industry standard</li>
+                            <li>Actively maintained</li>
+                        </ul>
+                        <a href="https://www.astropy.org/" class="tool-link" target="_blank">🌐 Astropy Website</a>
+                        <a href="https://github.com/astropy/astropy" class="tool-link" target="_blank">📥 GitHub Repository</a>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <h3>SGP4</h3>
+                        <div style="margin-bottom: 10px;">
+                            <span class="badge python">Python</span>
+                            <span class="badge">Fast</span>
+                        </div>
+                        <ul>
+                            <li>Fast TLE propagation</li>
+                            <li>Industry-standard SGP4</li>
+                            <li>Often used with Skyfield</li>
+                            <li>Lightweight</li>
+                            <li>High performance</li>
+                        </ul>
+                        <a href="https://github.com/brandon-rhodes/python-sgp4" class="tool-link" target="_blank">📥 GitHub Repository</a>
+                        <a href="https://pypi.org/project/sgp4/" class="tool-link" target="_blank">📦 PyPI Package</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <!-- Constellation & Coverage Section -->
+            <div class="section">
+                <h2>Constellation & Coverage Analysis</h2>
+                <p>Tools specialized for multi-satellite systems and coverage studies.</p>
+                
+                <div class="tool-grid">
+                    <div class="tool-card">
+                        <h3>SaVoir</h3>
+                        <div style="margin-bottom: 10px;">
+                            <span class="badge">Commercial</span>
+                            <span class="badge">Lightweight</span>
+                        </div>
+                        <ul>
+                            <li>Coverage analysis</li>
+                            <li>Constellation studies</li>
+                            <li>Lighter than STK</li>
+                            <li>Focused tool</li>
+                            <li>Good for specific tasks</li>
+                        </ul>
+                        <a href="https://www.satsearch.co/" class="tool-link" target="_blank">🌐 SaVoir on Satsearch</a>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <h3>CesiumJS</h3>
+                        <div style="margin-bottom: 10px;">
+                            <span class="badge web">Web</span>
+                            <span class="badge">Open Source</span>
+                        </div>
+                        <ul>
+                            <li>Browser-based visualization</li>
+                            <li>Satellites & sensors</li>
+                            <li>Coverage displays</li>
+                            <li>Often paired with Orekit</li>
+                            <li>Interactive 3D globe</li>
+                            <li>Real-time updates</li>
+                        </ul>
+                        <a href="https://cesium.com/" class="tool-link" target="_blank">🌐 CesiumJS Website</a>
+                        <a href="https://github.com/CesiumGS/cesium" class="tool-link" target="_blank">📥 GitHub Repository</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <!-- Visualization Section -->
+            <div class="section">
+                <h2>Visualization Tools</h2>
+                <p>Interactive and scientific visualization platforms.</p>
+                
+                <div class="tool-grid">
+                    <div class="tool-card">
+                        <h3>CesiumJS</h3>
+                        <div style="margin-bottom: 10px;">
+                            <span class="badge web">Web</span>
+                            <span class="badge">Best for STK Visualization</span>
+                        </div>
+                        <ul>
+                            <li>Closest open-source STK globe replacement</li>
+                            <li>Runs in browser</li>
+                            <li>3D visualization</li>
+                            <li>Real-time updates</li>
+                            <li>Highly customizable</li>
+                        </ul>
+                        <a href="https://cesium.com/" class="tool-link" target="_blank">🌐 CesiumJS Website</a>
+                        <a href="https://github.com/CesiumGS/cesium" class="tool-link" target="_blank">📥 GitHub Repository</a>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <h3>Celestia</h3>
+                        <div style="margin-bottom: 10px;">
+                            <span class="badge">Open Source</span>
+                            <span class="badge">Educational</span>
+                        </div>
+                        <ul>
+                            <li>Interactive space visualization</li>
+                            <li>Educational focus</li>
+                            <li>Real-time rendering</li>
+                            <li>Cross-platform</li>
+                            <li>Extensible</li>
+                        </ul>
+                        <a href="https://celestiaproject.space/" class="tool-link" target="_blank">🌐 Celestia Website</a>
+                        <a href="https://github.com/CelestiaProject/Celestia" class="tool-link" target="_blank">📥 GitHub Repository</a>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <h3>OpenSpace</h3>
+                        <div style="margin-bottom: 10px;">
+                            <span class="badge">Open Source</span>
+                            <span class="badge">Scientific</span>
+                        </div>
+                        <ul>
+                            <li>Scientific visualization</li>
+                            <li>Planetarium-scale displays</li>
+                            <li>High-quality rendering</li>
+                            <li>Research-focused</li>
+                            <li>Immersive experience</li>
+                        </ul>
+                        <a href="https://www.openspaceproject.com/" class="tool-link" target="_blank">🌐 OpenSpace Website</a>
+                        <a href="https://github.com/OpenSpace/OpenSpace" class="tool-link" target="_blank">📥 GitHub Repository</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <!-- Orbit Determination Section -->
+            <div class="section">
+                <h2>Orbit Determination & Tracking</h2>
+                <p>Tools for estimating and refining orbital parameters.</p>
+                
+                <div class="tool-grid">
+                    <div class="tool-card">
+                        <h3>Orekit</h3>
+                        <div style="margin-bottom: 10px;">
+                            <span class="badge java">Java</span>
+                            <span class="badge">Complete OD</span>
+                        </div>
+                        <ul>
+                            <li>Full orbit determination capability</li>
+                            <li>Batch processing</li>
+                            <li>Sequential estimation</li>
+                            <li>Measurement models</li>
+                            <li>Parameter estimation</li>
+                        </ul>
+                        <a href="https://www.orekit.org/" class="tool-link" target="_blank">🌐 Orekit Website</a>
+                        <a href="https://github.com/CS-SI/Orekit" class="tool-link" target="_blank">📥 GitHub Repository</a>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <h3>Tudat</h3>
+                        <div style="margin-bottom: 10px;">
+                            <span class="badge cpp">C++</span>
+                            <span class="badge">Advanced</span>
+                        </div>
+                        <ul>
+                            <li>Estimation workflows</li>
+                            <li>OD capabilities</li>
+                            <li>Advanced algorithms</li>
+                            <li>Research-grade</li>
+                            <li>High performance</li>
+                        </ul>
+                        <a href="https://tudat.tudelft.nl/" class="tool-link" target="_blank">🌐 Tudat Website</a>
+                        <a href="https://github.com/tudat-team/tudat" class="tool-link" target="_blank">📥 GitHub Repository</a>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <h3>Find_Orb</h3>
+                        <div style="margin-bottom: 10px;">
+                            <span class="badge">Open Source</span>
+                            <span class="badge">Specialized</span>
+                        </div>
+                        <ul>
+                            <li>Asteroid orbit fitting</li>
+                            <li>Satellite orbit fitting</li>
+                            <li>Lightweight</li>
+                            <li>Focused tool</li>
+                            <li>Good for specific use cases</li>
+                        </ul>
+                        <a href="https://github.com/Bill-Gray/find_orb" class="tool-link" target="_blank">📥 GitHub Repository</a>
+                        <a href="https://www.projectpluto.com/find_orb.htm" class="tool-link" target="_blank">🌐 Find_Orb Website</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <!-- Comparison Table -->
+            <div class="section">
+                <h2>STK Capability Mapping</h2>
+                <p>How open-source tools map to STK capabilities. <strong style="color: #3fb950;">All alternatives listed are FREE and open-source</strong> unless marked as <strong style="color: #f85149;">Commercial</strong>.</p>
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 30%;">STK Capability</th>
+                            <th style="width: 20%;">Category</th>
+                            <th style="width: 30%;">Best Open-Source Alternative</th>
+                            <th style="width: 20%;">Cost</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <strong>STK Components</strong><br>
+                                <span style="color: #8b949e; font-size: 0.9em;">Core astrodynamics library for orbit propagation, access calculations, visibility analysis, and event detection</span>
+                            </td>
+                            <td><span style="background: #1f6feb; padding: 4px 8px; border-radius: 4px; font-size: 0.85em;">Library</span></td>
+                            <td>Orekit</td>
+                            <td><span style="color: #3fb950;">✓ FREE</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>STK Astrogator</strong><br>
+                                <span style="color: #8b949e; font-size: 0.9em;">Mission design tool for trajectory optimization, maneuver planning, and interplanetary missions</span>
+                            </td>
+                            <td><span style="background: #1f6feb; padding: 4px 8px; border-radius: 4px; font-size: 0.85em;">Tool</span></td>
+                            <td>GMAT, Tudat</td>
+                            <td><span style="color: #3fb950;">✓ FREE</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>STK Coverage</strong><br>
+                                <span style="color: #8b949e; font-size: 0.9em;">Analyzes satellite coverage over ground areas, constellation coverage analysis</span>
+                            </td>
+                            <td><span style="background: #1f6feb; padding: 4px 8px; border-radius: 4px; font-size: 0.85em;">Analysis</span></td>
+                            <td>Orekit + CesiumJS</td>
+                            <td><span style="color: #3fb950;">✓ FREE</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>STK Access Analysis</strong><br>
+                                <span style="color: #8b949e; font-size: 0.9em;">Calculates when satellites can access ground stations or other objects (line-of-sight)</span>
+                            </td>
+                            <td><span style="background: #1f6feb; padding: 4px 8px; border-radius: 4px; font-size: 0.85em;">Analysis</span></td>
+                            <td>Orekit</td>
+                            <td><span style="color: #3fb950;">✓ FREE</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>STK Constellations</strong><br>
+                                <span style="color: #8b949e; font-size: 0.9em;">Multi-satellite system analysis, constellation design, and performance evaluation</span>
+                            </td>
+                            <td><span style="background: #1f6feb; padding: 4px 8px; border-radius: 4px; font-size: 0.85em;">Analysis</span></td>
+                            <td>Orekit, Basilisk</td>
+                            <td><span style="color: #3fb950;">✓ FREE</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>STK Visualization</strong><br>
+                                <span style="color: #8b949e; font-size: 0.9em;">3D globe visualization, satellite tracking, sensor coverage display</span>
+                            </td>
+                            <td><span style="background: #1f6feb; padding: 4px 8px; border-radius: 4px; font-size: 0.85em;">Visualization</span></td>
+                            <td>CesiumJS</td>
+                            <td><span style="color: #3fb950;">✓ FREE</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>STK Mission Design</strong><br>
+                                <span style="color: #8b949e; font-size: 0.9em;">Complete mission planning from concept to execution, trajectory design, maneuver optimization</span>
+                            </td>
+                            <td><span style="background: #1f6feb; padding: 4px 8px; border-radius: 4px; font-size: 0.85em;">Tool</span></td>
+                            <td>GMAT, Tudat</td>
+                            <td><span style="color: #3fb950;">✓ FREE</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>STK Engine Automation</strong><br>
+                                <span style="color: #8b949e; font-size: 0.9em;">Scripting and automation of STK operations, batch processing, custom analysis</span>
+                            </td>
+                            <td><span style="background: #1f6feb; padding: 4px 8px; border-radius: 4px; font-size: 0.85em;">Automation</span></td>
+                            <td>Orekit (Java/Python)</td>
+                            <td><span style="color: #3fb950;">✓ FREE</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div style="background: #0d1117; border-left: 4px solid #3fb950; padding: 20px; border-radius: 5px; margin-top: 20px; border: 1px solid #30363d;">
+                    <h3 style="color: #3fb950; margin-bottom: 10px;">💰 Cost Comparison</h3>
+                    <ul style="list-style: none; padding-left: 0; color: #c9d1d9;">
+                        <li style="padding: 8px 0; padding-left: 25px; position: relative;">
+                            <span style="position: absolute; left: 0; color: #3fb950;">✓</span>
+                            <strong>STK (Commercial)</strong>: $10,000+ per year per license
+                        </li>
+                        <li style="padding: 8px 0; padding-left: 25px; position: relative;">
+                            <span style="position: absolute; left: 0; color: #3fb950;">✓</span>
+                            <strong>Open-Source Stack</strong>: $0 (completely free)
+                        </li>
+                        <li style="padding: 8px 0; padding-left: 25px; position: relative;">
+                            <span style="position: absolute; left: 0; color: #3fb950;">✓</span>
+                            <strong>SaVoir (Commercial)</strong>: $5,000-15,000 per year
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <!-- Recommendation Section -->
+            <div class="recommendation">
+                <h3>🎯 Recommended Stack for Ubuntu/WSL2</h3>
+                <p><strong>For someone restricted to Ubuntu/WSL2 with no Windows admin rights:</strong></p>
+                
+                <h4>Core Tools:</h4>
+                <ul>
+                    <li><strong>Orekit</strong> — Primary astrodynamics library (access, visibility, OD)</li>
+                    <li><strong>GMAT</strong> — Mission design and trajectory optimization</li>
+                    <li><strong>CesiumJS</strong> — 3D visualization and coverage display</li>
+                    <li><strong>Python Stack</strong> (Skyfield/poliastro) — Rapid prototyping and analysis</li>
+                </ul>
+                
+                <h4>Workflow Example:</h4>
+                <ul>
+                    <li>Design mission in GMAT</li>
+                    <li>Perform access analysis with Orekit (Java/Python)</li>
+                    <li>Visualize results in CesiumJS (browser-based)</li>
+                    <li>Automate with Python scripts (Skyfield/poliastro)</li>
+                </ul>
+                
+                <h4>Installation:</h4>
+                <ul>
+                    <li>All tools are Linux-native</li>
+                    <li>No Windows admin required</li>
+                    <li>Install via apt, pip, or from source</li>
+                    <li>Full integration possible</li>
+                </ul>
+            </div>
+            
+            <!-- Quick Start Section -->
+            <div class="section">
+                <h2>Quick Start on Ubuntu/WSL2</h2>
+                
+                <div style="background: #0d1117; padding: 20px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #30363d;">
+                    <h3 style="color: #58a6ff; margin-bottom: 15px;">Install Python Tools</h3>
+                    <pre><code>sudo apt update
+sudo apt install -y python3-pip python3-dev
+
+# Install Python space analysis tools
+pip install skyfield poliastro astropy sgp4
+
+# Install Orekit (Java-based, requires Java)
+sudo apt install -y default-jdk
+pip install orekit</code></pre>
+                </div>
+                
+                <div style="background: #0d1117; padding: 20px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #30363d;">
+                    <h3 style="color: #58a6ff; margin-bottom: 15px;">Install GMAT</h3>
+                    <pre><code># Download from https://sourceforge.net/projects/gmat/
+# Or build from source
+git clone https://github.com/nasa/gmat.git
+cd gmat
+# Follow build instructions for Linux</code></pre>
+                </div>
+                
+                <div style="background: #0d1117; padding: 20px; border-radius: 8px; border: 1px solid #30363d;">
+                    <h3 style="color: #58a6ff; margin-bottom: 15px;">CesiumJS (Browser-based)</h3>
+                    <pre><code># CesiumJS runs in browser, no installation needed
+# Include in HTML:
+&lt;script src="https://cesium.com/downloads/cesiumjs/releases/1.104/Cesium.js"&gt;&lt;/script&gt;
+
+# Or use npm
+npm install cesium</code></pre>
+                </div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <!-- Summary Section -->
+            <div class="section">
+                <h2>Summary</h2>
+                <div style="background: #0d1117; border-left: 4px solid #1f6feb; padding: 20px; border-radius: 5px; border: 1px solid #30363d;">
+                    <p style="color: #c9d1d9;"><strong>The open-source space analysis ecosystem is mature and capable.</strong></p>
+                    <p style="margin-top: 10px; color: #8b949e;">For orbital mechanics, constellation analysis, access calculations, and satellite mission design, you have professional-grade tools that rival STK—and they're all Linux-native, free, and require no administrator privileges.</p>
+                    <p style="margin-top: 10px; color: #c9d1d9;"><strong>Best combination:</strong> Orekit + GMAT + CesiumJS + Python tools</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Open-Source Space Analysis Ecosystem Guide</p>
+            <p>Generated: 2026 | For Ubuntu/WSL2 Users | No Admin Rights Required</p>
+        </footer>
+    </div>
+</body>
+</html>
