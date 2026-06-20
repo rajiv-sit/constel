@@ -1,4 +1,4 @@
-import { latLngToCell, gridDisk } from 'https://cdn.jsdelivr.net/npm/h3-js@4.1.0/+esm';
+import { latLngToCell, gridDisk } from 'h3-js';
 
 export function createSpatialIndex({ resolution = 6, idAccessor = asset => asset.id } = {}) {
     const cells = new Map();

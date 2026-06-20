@@ -1,13 +1,12 @@
 export let viewer;
 
 export function initCesium() {
-    const hasIonToken = typeof Cesium.Ion?.defaultAccessToken === "string"
-        && Cesium.Ion.defaultAccessToken.trim() !== ""
-        && Cesium.Ion.defaultAccessToken !== "YOUR_TOKEN_HERE";
+    const configuredIonToken = typeof window.CONSTEL_CESIUM_ION_TOKEN === "string"
+        ? window.CONSTEL_CESIUM_ION_TOKEN.trim()
+        : "";
+    const hasIonToken = configuredIonToken !== "";
 
-    if (!hasIonToken) {
-        Cesium.Ion.defaultAccessToken = "";
-    }
+    Cesium.Ion.defaultAccessToken = hasIonToken ? configuredIonToken : "";
 
     viewer = new Cesium.Viewer("cesiumContainer", {
         animation: false,
@@ -44,8 +43,8 @@ async function loadImagery() {
     const layers = viewer.scene.globe.imageryLayers;
     layers.removeAll();
 
-    const hasIonToken = typeof Cesium.Ion?.defaultAccessToken === "string"
-        && Cesium.Ion.defaultAccessToken.trim() !== "";
+    const hasIonToken = typeof window.CONSTEL_CESIUM_ION_TOKEN === "string"
+        && window.CONSTEL_CESIUM_ION_TOKEN.trim() !== "";
 
     if (hasIonToken) {
         try {

@@ -1,4 +1,4 @@
-import { cellToBoundary } from 'https://cdn.jsdelivr.net/npm/h3-js@4.1.0/+esm';
+import { cellToBoundary } from 'h3-js';
 import { getLandingSpatialSummary } from '/src/ut/lands.js';
 import { getPopSpatialSummary } from '/src/ut/pops.js';
 import { getUTSpatialSummary } from '/src/ut/ut.js';

@@ -1,0 +1,9 @@
+node_modules/
+coverage/
+jest-results.json
+.pytest_cache/
+server/__pycache__/
+server/target/
+*.pyc
+.playwright-mcp/
+constel-final*.png

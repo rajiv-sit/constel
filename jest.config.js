@@ -5,6 +5,7 @@ export default {
   },
   moduleNameMapper: {
     '^(\\.{1,2}/.*)\\.js$': '$1',
+    '^/src/(.*)$': '<rootDir>/src/$1',
     '^satellite\\.js$': '<rootDir>/__mocks__/satellite.js'
   },
   collectCoverageFrom: [

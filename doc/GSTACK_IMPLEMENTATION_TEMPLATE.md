@@ -29,11 +29,11 @@ Minimum required docs:
 
 - `AGENTS.md`
 - `README.md`
-- `Requirement.md`
-- `Architecture.md`
-- `HLD.md`
-- `DD.md`
-- `milestone.md`
+- `doc/Requirement.md`
+- `doc/ArchitectureRoot.md`
+- `doc/HLD.md`
+- `doc/DD.md`
+- `doc/milestone.md`
 - `doc/*.md`
 - `scripts/README.md`
 - `src/core/README.md`
@@ -63,11 +63,11 @@ Record the docs read in the milestone entry.
 ### Documentation Reviewed
 - AGENTS.md
 - README.md
-- Requirement.md
-- Architecture.md
-- HLD.md
-- DD.md
-- milestone.md
+- doc/Requirement.md
+- doc/ArchitectureRoot.md
+- doc/HLD.md
+- doc/DD.md
+- doc/milestone.md
 - doc/<relevant-doc>.md
 - src/<module>/README.md
 
@@ -179,8 +179,8 @@ Repeat until all are true:
 - All tests pass.
 - Coverage is at least 95% for statements, branches, functions, and lines.
 - `common/` migration for this milestone is complete.
-- `Requirement.md`, `Architecture.md`, `HLD.md`, and `DD.md` are updated if behavior or architecture changed.
-- `milestone.md` is updated with objective, files changed, commands run, validation results, exit status, and remaining risks.
+- `doc/Requirement.md`, `doc/ArchitectureRoot.md`, `doc/HLD.md`, and `doc/DD.md` are updated if behavior or architecture changed.
+- `doc/milestone.md` is updated with objective, files changed, commands run, validation results, exit status, and remaining risks.
 ```
 
 ## Common Module Target Layout
@@ -251,4 +251,4 @@ Use gstack-style workflows when available:
 - `/context-save`: before handoff or interruption.
 - `/context-restore`: before resuming paused work.
 
-If a skill is unavailable, emulate the workflow manually and record the gap in `milestone.md`.
+If a skill is unavailable, emulate the workflow manually and record the gap in `doc/milestone.md`.

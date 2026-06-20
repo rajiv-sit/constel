@@ -23,11 +23,11 @@ Before code changes, read the relevant docs and list them here.
 ### Documentation Reviewed
 - AGENTS.md
 - README.md
-- Requirement.md
-- Architecture.md
-- HLD.md
-- DD.md
-- milestone.md
+- doc/Requirement.md
+- doc/ArchitectureRoot.md
+- doc/HLD.md
+- doc/DD.md
+- doc/milestone.md
 - doc/GSTACK_IMPLEMENTATION_TEMPLATE.md
 - doc/<relevant-domain-doc>.md
 - src/<affected-module>/README.md
@@ -175,5 +175,5 @@ The issue is done only when:
 - Unit, integration, e2e, functional, non-functional, and relevant specialized tests pass.
 - Coverage is at least 95% for statements, branches, functions, and lines.
 - No critical, major, or medium defects remain.
-- `Requirement.md`, `Architecture.md`, `HLD.md`, and `DD.md` are updated if behavior or architecture changed.
-- `milestone.md` records the issue, files changed, commands run, results, and remaining risks.
+- `doc/Requirement.md`, `doc/ArchitectureRoot.md`, `doc/HLD.md`, and `doc/DD.md` are updated if behavior or architecture changed.
+- `doc/milestone.md` records the issue, files changed, commands run, results, and remaining risks.

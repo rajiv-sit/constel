@@ -45,7 +45,7 @@ Discovery rules:
 
 - Do not implement before reading the repository Markdown documentation.
 - Treat documentation as the primary source of truth.
-- Read AGENTS.md, README.md, Requirement.md, Architecture.md, HLD.md, DD.md, milestone.md, doc/*.md, and module README files.
+- Read AGENTS.md, README.md, doc/Requirement.md, doc/ArchitectureRoot.md, doc/HLD.md, doc/DD.md, doc/milestone.md, doc/*.md, and module README files.
 - Exclude external/vendor trees such as node_modules/ and the cloned gstack/ tooling repo.
 - Do not rewrite before understanding current behavior.
 - Preserve externally visible behavior unless requirements explicitly change it.
@@ -55,11 +55,11 @@ Discovery rules:
 
 Before implementation, create or update:
 
-- Requirement.md
-- Architecture.md
-- HLD.md
-- DD.md
-- milestone.md
+- doc/Requirement.md
+- doc/ArchitectureRoot.md
+- doc/HLD.md
+- doc/DD.md
+- doc/milestone.md
 
 For every issue or milestone, document:
 
@@ -106,7 +106,7 @@ Move shared definitions into common/ when they are reused or likely to drift, in
 Testing and validation rules:
 
 - All tests must pass.
-- Test coverage must be at least 95% for statements, branches, functions, and lines.
+- Test coverage must be at least 97% for statements, branches, functions, and lines.
 - Do not lower thresholds to pass validation.
 - Do not skip, disable, delete, weaken, or bypass tests to create a green build.
 - A failing test means implementation, assumptions, requirements, coverage, or the test itself is wrong.
@@ -161,12 +161,12 @@ Definition of done:
 - Requirements are implemented.
 - Architecture/HLD/DD remain accurate.
 - All tests pass.
-- Coverage is at least 95%.
+- Coverage is at least 97%.
 - Shared code is centralized under common/.
 - Constants and enums are centralized.
 - Edge cases are tested.
 - No critical, major, or medium defects remain.
-- milestone.md records files changed, commands run, results, exit status, and remaining risks.
+- doc/milestone.md records files changed, commands run, results, exit status, and remaining risks.
 
 Templates:
 
